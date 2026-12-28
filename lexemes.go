@@ -2,26 +2,21 @@ package gomorphy
 
 import "strings"
 
-// Этот файл добавлен в Rech поверх gomorphy v0.2.3 (github.com/jus1d/
-// gomorphy, MIT): публичный API библиотеки отдаёт только лучший тег слова и
-// список форм без тегов, а морфологии языка нужны ВСЕ разборы словоформы и
-// каждая форма лексемы со своим тегом.
-
-// Form - словоформа и её тег OpenCorpora ("NOUN,anim,masc plur,loct").
+// Form is a word form with its OpenCorpora tag ("NOUN,anim,masc plur,loct").
 type Form struct {
 	Word string
 	Tag  string
 }
 
-// Parse - один разбор словоформы: её тег и вся лексема (все формы
-// парадигмы, первой - начальная форма).
+// Parse is one parse of a word form: its tag and the whole lexeme
+// (every form of the paradigm, the normal form first).
 type Parse struct {
 	Tag    string
 	Lexeme []Form
 }
 
-// Parses - все разборы word (в нижнем регистре, "ё" значима); nil - слова
-// нет в словаре.
+// Parses returns every parse of word, lowercased; "ё" is significant (no
+// "е"/"ё" substitution). It returns nil if the word is not in the dictionary.
 func (a *Analyzer) Parses(word string) []Parse {
 	lower := strings.ToLower(strings.TrimSpace(word))
 	if lower == "" {
@@ -50,6 +45,7 @@ func (a *Analyzer) Parses(word string) []Parse {
 	return out
 }
 
+// tagAt returns the tag of the i-th form of a paradigm with n forms.
 func (a *Analyzer) tagAt(para []uint16, n, i int) string {
 	id := int(para[n+i])
 	if id >= len(a.gramtab) {
