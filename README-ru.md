@@ -12,8 +12,16 @@
 ## Установка
 
 ```
-go get github.com/IlyaFeoktistov/gomorphy
+go get github.com/IlyaFeoktistov/gomorphy@latest
 ```
+
+Нужен Go 1.21+.
+
+## Версии
+
+Выпуски форка начинаются с **v0.3.0** = оригинал v0.2.4 + `Parses`. Теги
+v0.1.0–v0.2.4 принадлежат оригиналу и его пути модуля
+`github.com/jus1d/gomorphy`; по этому пути их не скачать.
 
 ## Использование
 

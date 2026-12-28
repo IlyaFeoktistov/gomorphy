@@ -12,8 +12,16 @@ Russian morphological analyzer for Go, backed by [pymorphy3](https://github.com/
 ## Installation
 
 ```
-go get github.com/IlyaFeoktistov/gomorphy
+go get github.com/IlyaFeoktistov/gomorphy@latest
 ```
+
+Requires Go 1.21+.
+
+## Versions
+
+Fork releases start at **v0.3.0** = upstream v0.2.4 + `Parses`. Tags
+v0.1.0–v0.2.4 belong to upstream and its module path
+`github.com/jus1d/gomorphy`; they cannot be fetched under this path.
 
 ## Usage
 
